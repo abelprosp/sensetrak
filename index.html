@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#11100f">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o SenseTrak, medidor industrial com análise embarcada, painel web e telemetria MQTT.">
+  <title>SenseTrak | Monitoramento elétrico industrial</title>
+  <link rel="preload" href="assets/logo.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="inicio">
+  <div class="brand-intro" aria-hidden="true">
+    <img src="assets/logo.webp" alt="" width="196" height="93">
+  </div>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a href="#inicio" class="brand"><img src="assets/logo.webp" alt="Veltrak Sense" width="140" height="67"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Navegação principal">
+        <a href="#produto">Produto</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#desenvolvedores">Desenvolvedores</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button header-cta" href="#demonstracao">Ver demonstração</a>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-pill"><strong translate="no">SenseTrak</strong><span>Monitoramento industrial</span></p>
+          <h1 id="hero-title">Acompanhe a tensão<br>da sua operação.</h1>
+          <p class="hero-description">Consulte as medições, identifique oscilações e acompanhe os alertas em um só painel.</p>
+          <div class="actions">
+            <a class="button primary" href="#produto">Conhecer o medidor</a>
+            <a class="button outline" href="#demonstracao">Ver demonstração</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="assets/painel.webp" alt="Prévia do painel SenseTrak com dados simulados de tensão, corrente e frequência" width="1586" height="992" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="produto" class="section product">
+      <div class="wrap">
+        <div class="overview">
+          <div><p class="section-tag">O medidor</p><h2>Do quadro elétrico ao seu sistema</h2></div>
+          <div><p>O SenseTrak mede a tensão, analisa o sinal no dispositivo e envia as leituras pela rede.</p><a class="feature-link" href="#desenvolvedores">Conhecer a integração</a></div>
+        </div>
+        <div class="capabilities">
+          <article>
+            <div class="illustration instrument"><img src="assets/sensetrak.webp" width="1080" height="725" loading="lazy" alt="Medidor SenseTrak com visor integrado"></div>
+            <h3>Medição elétrica</h3><p>O circuito calcula a tensão eficaz e a frequência do sinal.</p>
+          </article>
+          <article>
+            <div class="illustration"><div class="reading"><span>Evento simulado</span><strong>Oscilação de tensão</strong><small>229,6 V · 14h32</small></div></div>
+            <h3>Análise local</h3><p>O microcontrolador identifica variações e registra alertas no próprio dispositivo.</p>
+          </article>
+          <article>
+            <div class="illustration"><div class="reading"><span>Telemetria MQTT</span><code>qgbt-01/telemetria</code><small>Publicação de leituras</small></div></div>
+            <h3>Comunicação</h3><p>Os sistemas de supervisão recebem leituras e alertas via MQTT sobre TCP/IP.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="section solutions">
+      <div class="wrap">
+        <div class="section-lead"><p class="section-tag">Monitoramento</p><h2>O circuito durante a operação</h2></div>
+        <div class="split feature">
+          <div><h3>Consulte as leituras de cada equipamento</h3>
+            <p>A equipe acompanha tensão, frequência e ocorrências do quadro elétrico em uma única interface.</p>
+            <a class="feature-link" href="#demonstracao">Ver o painel</a></div>
+          <img class="operation" src="assets/operacao.webp" alt="Operador consultando as medições do painel SenseTrak" width="1150" height="647" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="demonstracao" class="section showcase">
+      <div class="wrap">
+        <div class="section-lead"><p class="section-tag">Demonstração</p><h2>Um dia de leituras do quadro elétrico</h2>
+          <p>Compare o gráfico de tensão com os eventos registrados no painel. Os dados deste exemplo são simulados.</p>
+          <a class="feature-link" href="assets/painel.webp" target="_blank" rel="noopener">Ampliar painel em nova aba</a></div>
+        <figure class="dashboard"><img src="assets/painel.webp" width="1586" height="992" alt="Painel de demonstração com histórico de tensão e eventos recentes" loading="lazy"></figure>
+        <dl class="metrics"><div><dt>Tensão média</dt><dd>220,4 V</dd></div><div><dt>Corrente</dt><dd>12,8 A</dd></div><div><dt>Frequência</dt><dd>60,0 Hz</dd></div></dl>
+      </div>
+    </section>
+
+    <section id="desenvolvedores" class="section developers">
+      <div class="wrap split">
+        <div>
+          <p class="label">Para desenvolvedores</p>
+          <h2>Integração via MQTT</h2>
+          <p>O dispositivo publica leituras em um broker MQTT. Seu serviço assina o tópico, interpreta as mensagens e encaminha os dados para um painel, banco de dados ou sistema de supervisão.</p>
+          <ol class="flow" aria-label="Fluxo de integração">
+            <li>Medidor</li><li>Broker MQTT</li><li>Sistema consumidor</li>
+          </ol>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">Exemplo de mensagem MQTT</div>
+          <div class="terminal-body">
+            <p class="topic">sensetrak/qgbt-01/telemetria</p>
+            <pre><code id="payload" translate="no">{
+  "dispositivo": "qgbt-01",
+  "tensao_rms_v": 220.4,
+  "frequencia_hz": 60.0,
+  "evento": "leitura"
+}</code></pre>
+            <p class="terminal-note">Tópico e campos ilustrativos.</p>
+            <button id="copy" class="button outline" type="button" hidden>Copiar JSON</button>
+            <p id="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section light">
+      <div class="wrap faq-grid">
+        <div><h2>Perguntas frequentes</h2><p>Detalhes sobre o protótipo, as medições e a integração com outros sistemas.</p></div>
+        <div class="faqs">
+          <details name="faq" open><summary>O que o SenseTrak monitora?</summary><p>O medidor acompanha a tensão alternada e calcula valores RMS e frequência. Na demonstração, o painel também apresenta corrente e fator de potência simulados.</p></details>
+          <details name="faq"><summary>Onde acontece a análise dos dados?</summary><p>A análise acontece no microcontrolador. O dispositivo identifica padrões no sinal e publica leituras e alertas pela rede.</p></details>
+          <details name="faq"><summary>Como integro o SenseTrak ao meu sistema?</summary><p>A arquitetura prevê publicação via MQTT sobre TCP/IP. Um serviço consumidor pode assinar os tópicos e encaminhar as mensagens para o sistema de destino. Veja o <a href="#desenvolvedores">exemplo de integração</a>.</p></details>
+          <details name="faq"><summary>Os dados do painel são reais?</summary><p>O painel desta página usa dados simulados para ilustrar a apresentação das leituras e eventos.</p></details>
+          <details name="faq"><summary>Quais são a faixa de tensão e a precisão?</summary><p>A faixa de tensão, a precisão, a taxa de amostragem, a interface de rede e o modelo do chip serão definidos durante a engenharia e a validação do protótipo.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap closing"><h2>Explore o painel SenseTrak</h2><p>Veja o histórico de tensão e os alertas do quadro de demonstração.</p><a class="button inverse" href="#demonstracao">Abrir demonstração</a></div>
+    <div class="wrap footer-grid">
+      <div><a href="#inicio" class="brand"><img src="assets/logo.webp" alt="Veltrak Sense" width="140" height="67"></a><p>Monitoramento elétrico industrial.</p></div>
+      <div><h2>Produto</h2><a href="#produto">Medidor SenseTrak</a><a href="#solucoes">Painel de monitoramento</a></div>
+      <div><h2>Recursos</h2><a href="#desenvolvedores">Integração MQTT</a><a href="#demonstracao">Demonstração</a><a href="#faq">Perguntas frequentes</a></div>
+    </div>
+    <div class="wrap footer-bottom"><small>© 2026 Veltrak Sense</small><a href="#inicio">Voltar ao topo</a></div>
+  </footer>
+</body>
+</html>
